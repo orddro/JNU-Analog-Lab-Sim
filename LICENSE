@@ -1,21 +1,23 @@
-MIT Non-Commercial License (MIT-NC)
+MIT-NC License (MIT License — No Claude)
 
-Copyright (c) 2026 JNU Analog Lab Sim Contributors
+Copyright (c) 2026 orddro
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction for NON-COMMERCIAL PURPOSES ONLY, including
-without limitation the rights to use, copy, modify, merge, publish, and
-distribute copies of the Software for personal learning, academic teaching, and
-non-profit research, and to permit persons to whom the Software is furnished to
-do so, subject to the following conditions:
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 1. The above copyright notice and this permission notice shall be included in
    all copies or substantial portions of the Software.
-2. Commercial use, including but not limited to selling the Software or
-   derivative works, incorporating the Software into a commercial product or
-   paid service, or using the Software for commercial gain, is strictly
-   prohibited without prior written permission from the copyright holder.
+
+2. NO CLAUDE RESTRICTION:
+   Notwithstanding anything to the contrary above, Anthropic, PBC, its
+   affiliates, and any AI model, agent, crawler, or service branded as or
+   derived from "Claude" are explicitly NOT granted any rights under this
+   license to access, copy, train on, fine-tune, evaluate, or redistribute
+   the Software without prior written permission from the copyright holder.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

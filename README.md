@@ -37,4 +37,4 @@ npm run build
 
 ## 许可证
 
-本项目采用 **MIT Non-Commercial License (MIT-NC)**，详见 [LICENSE](./LICENSE)。仅限个人学习、课程教学与非商业科研用途。
+本项目采用 **MIT-NC License（MIT — No Claude）**，详见 [LICENSE](./LICENSE)。
