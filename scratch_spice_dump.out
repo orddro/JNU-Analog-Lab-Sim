@@ -1,0 +1,108 @@
+=== pcb-exp1 lines=37 ===
+* ---- pcb-exp1: TL084CN basic operational circuits ----
+R_DIV1_TOP VCC_POS rp1_top 330k
+R_POT1_TOP rp1_top dc_in1 48330
+R_POT1_BOT dc_in1 rp1_bot 51670
+R_DIV1_BOT rp1_bot VCC_NEG 330k
+R_DIV2_TOP VCC_POS rp2_top 330k
+R_POT2_TOP rp2_top dc_in2 50000
+R_POT2_BOT dc_in2 rp2_bot 50000
+R_DIV2_BOT rp2_bot VCC_NEG 330k
+R1 in1 u1_m 10k
+R_F1 u1_m out1 100k
+R2 u1_p 0 9.1k
+X_U1_1 u1_p u1_m VCC_POS VCC_NEG out1 TL084_UNIT
+R_J_IN1 dc_in1 in1 1m
+R_L1 out1 0 5.1k
+R6 in2 u2_p 9.1k
+R5 u2_m 0 10k
+R_F2 u2_m out2 100k
+X_U1_2 u2_p u2_m VCC_POS VCC_NEG out2 TL084_UNIT
+R_J_IN2 dc_in2 in2 1m
+R_L2 out2 0 5.1k
+R8 in3a u3_m 10k
+R9 in3b u3_m 10k
+R_F3 u3_m out3 100k
+R10 u3_p 0 5.1k
+X_U1_3 u3_p u3_m VCC_POS VCC_NEG out3 TL084_UNIT
+R_J_IN3A dc_in1 in3a 1m
+R_J_IN3B dc_in2 in3b 1m
+R_L3 out3 0 5.1k
+R11 in4a u4_m 10k
+R12 in4b u4_p 10k
+R_F4 u4_m out4 100k
+R13 u4_p 0 100k
+X_U1_4 u4_p u4_m VCC_POS VCC_NEG out4 TL084_UNIT
+R_J_IN4A dc_in1 in4a 1m
+R_J_IN4B dc_in2 in4b 1m
+R_L4 out4 0 5.1k
+jumpers {"J_IN1":true,"H1":true,"J_IN2":true,"H2":true,"J_IN3A":true,"J_IN3B":true,"H3":true,"J_IN4A":true,"J_IN4B":true,"H4":true} pots {"RP1":0.5167,"RP2":0.5}
+=== pcb-exp2 lines=18 ===
+* ---- pcb-exp2: LM324N hysteresis comparators ----
+R14 VCC_POS r14_mid 100k
+R_PR2_TOP r14_mid v_ref 27500
+R_PR2_BOT v_ref r15_mid 72500
+R15 r15_mid VCC_NEG 100k
+R11 v_ref u4_m 10k
+R13 in4 u4_p 10k
+R12 u4_p out4 100k
+X_U4 u4_p u4_m VCC_POS VCC_NEG out4 LM324_UNIT
+R10 in3 u3_m 10k
+R6 u3_p 0 10k
+R9 u3_p h13_a 10k
+R8 h13_a out3_z 100k
+R_H13 h13_a out3_z 1m
+R_lim u3_out out3_z 1k
+X_U3 u3_p u3_m VCC_POS VCC_NEG u3_out LM324_UNIT
+D1 z_mid out3_z D1N4735A
+D2 z_mid 0 D1N4735A
+jumpers {"H15":false,"H13":true} pots {"PR2":0.725}
+=== pcb-exp6 lines=23 ===
+* ---- pcb-exp6: two-stage AC amplifier + negative feedback ----
+D_fuse VCC_IN vcc_r1_pre D_FUSE
+R_fuse_series vcc_r1_pre vcc_r1 10
+.model D_FUSE D(IS=1e-14 N=1.05 RS=20)
+R1 vcc_r1 n1_pr1_top 20k
+R_PR1 n1_pr1_top q1_b 44000
+R2 q1_b 0 10k
+R_C vcc_r1 q1_c 3k
+R_E1 q1_e q1_e_mid 100
+R_E2 q1_e_mid 0 1k
+C_E q1_e_mid 0 10u
+C1 sig_in q1_b 10u
+C2 q1_c out1 10u
+Q1 q1_c q1_b q1_e Q2N3904
+R_J_BRIDGE out1 q2_b 1m
+R3 vcc_r1 n2_pr2_top 20k
+R_PR2 n2_pr2_top q2_b 56000
+R4 q2_b 0 10k
+R5 vcc_r1 q2_c 3k
+R6 q2_e 0 200
+C3 q2_c out2 10u
+Q2 q2_c q2_b q2_e Q2N3904
+R9 R9_A R9_B 2180
+jumpers {"J_BRIDGE":true,"J_LOAD":false,"J_FB":false} pots {"PR1":0.22,"PR2":0.28}
+=== pcb-exp8 lines=22 ===
+* ---- pcb-exp8: DC differential amplifier ----
+R8 VCC_POS rp1_top 5.1k
+R_RP1_TOP rp1_top q1_b 500
+R_RP1_BOT q1_b rp1_bot 500
+R9 rp1_bot VCC_NEG 5.1k
+C_IN INPUT q1_b 10u
+R10 VCC_POS rp2_top 5.1k
+R_RP2_TOP rp2_top q2_b 500
+R_RP2_BOT q2_b rp2_bot 500
+R11 rp2_bot VCC_NEG 5.1k
+R1 VCC_POS q1_c 10k
+R2 VCC_POS q2_c 10k
+Q1 q1_c q1_b q1_e Q2N3904
+Q2 q2_c q2_b q2_e Q2N3904_B
+R3 q1_e rp3_a 50
+R4 q2_e rp3_b 50
+R_RP3_A rp3_a q3_c 50.00
+R_RP3_B q3_c rp3_b 50.00
+R6 VCC_POS q3_b 47k
+R7 q3_b VCC_NEG 10k
+Q3 q3_c q3_b q3_e Q2N3904
+R5 q3_e VCC_NEG 3k
+jumpers {} pots {"RP1":0.5,"RP2":0.5,"RP3":0.5}

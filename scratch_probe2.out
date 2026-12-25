@@ -1,0 +1,56 @@
+exp2 maps {"0":"0","psu_ch1_pos":"0","psu_ch1_neg":"psu_ch1_neg","psu_ch2_pos":"psu_ch2_pos","psu_ch2_neg":"0","psu_earth":"psu_earth","awg_ch1_sig":"awg_ch1_sig","awg_ch1_gnd":"0","osc_ch1_tip":"awg_ch1_sig","osc_ch1_gnd":"0","osc_ch2_tip":"osc_ch2_tip","osc_ch2_gnd":"0","dmm_red":"dmm_red","dmm_black":"0","VCC_NEG":"psu_ch1_neg","VCC_POS":"psu_ch2_pos","in4":"awg_ch1_sig","out4":"osc_ch2_tip","v_ref":"dmm_red","in3":"in3","out3_z":"h13_a","h13_a":"h13_a","GND":"0","IN4":"awg_ch1_sig","OUT4":"osc_ch2_tip","V_ref":"dmm_red","VCC_POS (+12V)":"psu_ch2_pos","VCC_NEG (-12V)":"psu_ch1_neg","GND (0V)":"0","V_ref 参考电压":"dmm_red","IN4 同相滞回输入":"awg_ch1_sig","OUT4 同相滞回输出":"osc_ch2_tip","IN3":"in3","IN3 反相滞回输入":"in3","OUT3":"h13_a","OUT3 反相滞回输出":"h13_a"}
+
+==== Q3 exp2 ok= true err= undefined alerts= 
+ch1 {"vpp":9.99999024224416,"vmax":4.99999512112208,"vmin":-4.99999512112208,"vavg":0.002358175395998579,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 1.2000000000000002e-8 1.2000000000000002e-8
+vals {"VCC_POS":12,"VCC_NEG":-12,"V_ref":0,"OUT4":0}
+vrefV 0 out4dc 0
+exp6 node sample 0,psu_ch1_pos,psu_ch1_neg,psu_ch2_pos,psu_ch2_neg,psu_earth,awg_ch1_sig,awg_ch1_gnd,osc_ch1_tip,osc_ch1_gnd,osc_ch2_tip,osc_ch2_gnd,dmm_red,dmm_black,VCC_NEG,VCC_POS,sig_in,out2,VCC_IN,vcc_r1,q1_b,q1_c,q1_e,out1,q2_b,q2_c,q2_e,R9_A,R9_B,GND,IN,OUT2,VCC_IN 电源输入,R1_TOP,R1_TOP (vcc_r1),GND (0V),GND1,GND2,IN (sig_in),Q1B,Q1C,Q1E,OUT1,OUT1 第一级输出,Q2B,Q2C,Q2E,OUT2 第二级输出
+
+==== Q5 exp6 ok= false err= 示波器/信号源地夹共地短路风险！探头地夹只允许接电路 GND。 alerts= ground-clip-short-osc_ch1_gnd:error,ground-clip-short-osc_ch2_gnd:error,ground-clip-short-awg_ch1_gnd:error
+ch1 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 0 0
+vals {}
+R1_TOP undefined Q1C undefined Q1E undefined Q2C undefined Q2E undefined
+gain 0
+
+==== Q6 exam6-loadline ok= true err= undefined alerts= electrolytic-reverse-C1:warning
+ch1 {"vpp":0.35309328992129796,"vmax":0.05448119882959279,"vmin":-0.29861209109170517,"vavg":-2.3250743971207467e-16,"freq":null,"period":null} ch2 {"vpp":0.01000364329035754,"vmax":0.004997130289495281,"vmin":-0.005006513000862258,"vavg":9.882701477996143e-19,"freq":null,"period":null} psuI 0.0013007690313433698 0
+vals {}
+gain6 35.30932899212979 vpp6 0.35309328992129796
+Q7 w 0 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.05 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.1 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.2 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.28 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.5 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 0.8 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+Q7 w 1 ok false UCE1 NaN Q1C undefined Q1E undefined Q1B undefined
+
+==== Q8 ohm ok= true err= undefined alerts= 
+ch1 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 0 0
+vals {"VCC_POS":0,"OUT2":0,"Q1C":0,"Q1E":0,"Q1B":0,"Q2C":0,"Q2E":0,"Q2B":0,"R1_TOP":0,"OUT1":0}
+dmm null OL null
+
+==== Q8 feedback ok= false err= 示波器/信号源地夹共地短路风险！探头地夹只允许接电路 GND。 alerts= ground-clip-short-osc_ch1_gnd:error,ground-clip-short-osc_ch2_gnd:error,ground-clip-short-awg_ch1_gnd:error
+ch1 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 0 0
+vals {}
+gain8 0 vpp 0
+
+==== Q9 exp8 ok= true err= undefined alerts= 
+ch1 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 1.2000000000000002e-8 1.2000000000000002e-8
+vals {"VCC_POS":12,"VCC_NEG":-12,"Q1C":0,"Q1E":0,"Q1B":0,"Q2C":0,"Q2E":0,"Q2B":0,"Q3E":0,"Q3C":0,"OUT1":0}
+Q9 values 0 0 0 0 0 -12 12
+I_R5 0.004 I_R1 0.0012 I_R2 0.0012
+exp1 node sample 0,psu_ch1_pos,psu_ch1_neg,psu_ch2_pos,psu_ch2_neg,psu_earth,awg_ch1_sig,awg_ch1_gnd,osc_ch1_tip,osc_ch1_gnd,osc_ch2_tip,osc_ch2_gnd,dmm_red,dmm_black,VCC_NEG,VCC_POS,out1,out2,in1,in2,in3a,in3b,out3,in4a,in4b,out4,dc_in1,dc_in2,GND,OUT-1,OUT-2,VCC_POS (+12V),VCC_NEG (-12V),GND (0V),IN-1,IN-1 反相比例输入,OUT-1 反相比例输出,IN-2,IN-2 同相比例输入,OUT-2 同相比例输出,IN-3A,IN-3A 反相求和输入 A,IN-3B,IN-3B 反相求和输入 B,OUT-3,OUT-3 反相求和输出,IN-4A,IN-4A 差分比例输入 A,IN-4B,IN-4B 差分比例输入 B,OUT-4,OUT-4 差分比例输出
+
+==== Q10 exp1 default pots .5167/.5 ok= true err= undefined alerts= 
+ch1 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} ch2 {"vpp":0,"vmax":0,"vmin":0,"vavg":0,"freq":null,"period":null} psuI 1.2000000000000002e-8 1.2000000000000002e-8
+vals {"VCC_POS":12,"VCC_NEG":-12}
+IN-1 0
+OUT-1 undefined
+IN-2 0
+OUT-2 undefined
+IN-3A 0
+OUT-3 undefined
+IN-4A 0
+OUT-4 undefined
+pots0 { RP1: 0.5167, RP2: 0.5 }
