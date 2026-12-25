@@ -19,3 +19,7 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+*.tsbuildinfo
+_tmp_*
+scratch_*
