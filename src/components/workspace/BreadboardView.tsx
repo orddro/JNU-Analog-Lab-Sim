@@ -3,6 +3,7 @@ import type { BreadboardComponent, ComponentKind, InstrumentConnections, ProbeTa
 import { getDraggingComponent, setDraggingComponent } from './ComponentPalette';
 import type { PlacementTool } from './ComponentPalette';
 import { Knob } from '../common/Knob';
+import { ZoomPanViewport } from '../common/ZoomPanViewport';
 
 export interface BreadboardViewProps {
   components: BreadboardComponent[];
@@ -1548,8 +1549,9 @@ export const BreadboardView: React.FC<BreadboardViewProps> = ({
         </div>
       )}
 
+      <ZoomPanViewport>
       <div
-        style={{ position: 'relative', width: '100%' }}
+        style={{ position: 'relative', width: '100%', maxWidth: 860, margin: '0 auto', padding: '4px 0' }}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -2039,6 +2041,7 @@ export const BreadboardView: React.FC<BreadboardViewProps> = ({
           </text>
         </svg>
       </div>
+      </ZoomPanViewport>
 
       {/* 选中元件底部属性编辑栏 */}
       {selectedComp && (

@@ -62,6 +62,76 @@ export interface PcbPotentiometer {
   y: number;
 }
 
+export interface PcbVisualResistor {
+  ref: string;
+  x1: number; // percentage 0..100
+  y1: number;
+  x2: number;
+  y2: number;
+  /** SPICE node name at pad 1 (clickable for DMM / probe measurement) */
+  nodeA: string;
+  /** SPICE node name at pad 2 (clickable for DMM / probe measurement) */
+  nodeB: string;
+  resistance?: number;
+  isFuse?: boolean;
+  labelPos?: 'left' | 'right' | 'top' | 'bottom';
+}
+
+export interface PcbVisualCapacitor {
+  ref: string;
+  x: number;
+  y: number;
+  kind: 'electrolytic' | 'film';
+  labelPos?: 'left' | 'right' | 'top' | 'bottom';
+}
+
+export interface PcbVisualTransistor {
+  ref: string;
+  x: number;
+  y: number;
+  labelPos?: 'left' | 'right' | 'top' | 'bottom';
+}
+
+export interface PcbVisualIc {
+  ref: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface PcbVisualLed {
+  ref: string;
+  x: number;
+  y: number;
+  color: 'green' | 'red';
+}
+
+export interface PcbVisualOpAmpSymbol {
+  x: number;
+  y: number;
+  /** Default points right; true points left */
+  flip?: boolean;
+  /** Whether '+' input is on top (default false: '-' on top, '+' on bottom) */
+  plusTop?: boolean;
+  label?: string;
+}
+
+export interface PcbVisualLayout {
+  boardTitleCn: string;
+  boardSubtitleEn: string;
+  aspectRatio: string;
+  /** White silkscreen schematic polylines in 0..1000 x 0..1000 SVG coordinate space */
+  traces: string[];
+  resistors: PcbVisualResistor[];
+  capacitors?: PcbVisualCapacitor[];
+  transistors?: PcbVisualTransistor[];
+  ics?: PcbVisualIc[];
+  leds?: PcbVisualLed[];
+  opAmpSymbols?: PcbVisualOpAmpSymbol[];
+  sectionLabels?: Array<{ text: string; x: number; y: number }>;
+}
+
 export interface PcbBoardDefinition {
   id: Exclude<WorkspaceMode, 'breadboard'>;
   title: string;
@@ -72,6 +142,8 @@ export interface PcbBoardDefinition {
   testPoints: PcbTestPoint[];
   jumpers: PcbJumper[];
   potentiometers: PcbPotentiometer[];
+  /** Optional photorealistic schematic-style PCB visual layout with clickable resistor pads */
+  visualLayout?: PcbVisualLayout;
   /** Passive resistors readable by DMM in Ohm mode (key: "nodeA|nodeB" or component ref) */
   measurableResistors: Array<{
     ref: string;
