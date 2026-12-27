@@ -17,27 +17,37 @@ export const SPICE_MODELS: string = `
 .model D1N4734A D(IS=1e-14 N=1.05 BV=5.6 IBV=10m RS=5)
 .model D1N4735A D(IS=1e-14 N=1.05 BV=6.2 IBV=10m RS=5)
 .model DLED D(IS=1e-20 N=2.0 RS=10)
+.model D_OPCLAMP D(IS=1e-12 N=0.5 RS=1)
 *
-* --- LM324 single unit: 2Meg input, GBW ~1MHz, output Vee+0.15 .. Vcc-1.45, Rout 50 ---
-* G source + 1k/159n dominant pole sets GBW = gm/(2*pi*C) ~ 1MHz.
-* B source performs a smooth (tanh) rail clamp; with Vcc-Vee < 1V the output goes to ~0.
+* --- LM324 single unit: 2Meg input, GBW ~1MHz, SR ~1.5V/us, output Vee+0.15 .. Vcc-1.45, Rout 50 ---
+* Saturating diff-pair transconductance (gm=1mS, Imax=240uA) into 10Meg//159pF dominant pole
+* with rail-clamped internal node n1 to prevent open-loop comparator integrator windup.
 .subckt LM324_UNIT inp inm vcc vee out
 Rin inp inm 2Meg
-G1 0 n1 inp inm 1
-R1 n1 0 1k
-C1 n1 0 159n
-B1 outint 0 V = (V(vcc)-V(vee) < 1) ? 0 : (V(vcc)+V(vee)-1.3)/2 + (V(vcc)-V(vee)-1.6)/2*tanh(3*(V(n1)-(V(vcc)+V(vee)-1.3)/2)/max(0.01,V(vcc)-V(vee)-1.6))
+B_gm 0 n1 I = 240u*tanh(4.17*(V(inp)-V(inm)))
+R1 n1 0 10Meg
+C1 n1 0 159p
+B_vhi vhi 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(vcc)-1.45-0.25
+B_vlo vlo 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(vee)+0.15+0.25
+D_hi n1 vhi D_OPCLAMP
+D_lo vlo n1 D_OPCLAMP
+B1 outint 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(n1)
 Rout outint out 50
 .ends LM324_UNIT
 *
-* --- TL084 single unit: JFET high-Z input 100Meg, GBW ~3MHz, output Vee+1.5 .. Vcc-1.5, Rout 50 ---
-* G source + 1k/53n dominant pole sets GBW = gm/(2*pi*C) ~ 3MHz.
+* --- TL084 single unit: JFET high-Z input 100Meg, GBW ~3MHz, SR ~13V/us, output Vee+1.5 .. Vcc-1.5, Rout 50 ---
+* Saturating JFET diff-pair transconductance (gm=1mS, Imax=700uA) into 10Meg//53pF dominant pole
+* with rail-clamped internal node n1 to prevent open-loop comparator integrator windup.
 .subckt TL084_UNIT inp inm vcc vee out
 Rin inp inm 100Meg
-G1 0 n1 inp inm 1
-R1 n1 0 1k
-C1 n1 0 53n
-B1 outint 0 V = (V(vcc)-V(vee) < 1) ? 0 : (V(vcc)+V(vee))/2 + (V(vcc)-V(vee)-3)/2*tanh(3*(V(n1)-(V(vcc)+V(vee))/2)/max(0.01,V(vcc)-V(vee)-3))
+B_gm 0 n1 I = 700u*tanh(1.43*(V(inp)-V(inm)))
+R1 n1 0 10Meg
+C1 n1 0 53p
+B_vhi vhi 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(vcc)-1.5-0.265
+B_vlo vlo 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(vee)+1.5+0.265
+D_hi n1 vhi D_OPCLAMP
+D_lo vlo n1 D_OPCLAMP
+B1 outint 0 V = (V(vcc)-V(vee) < 1) ? 0 : V(n1)
 Rout outint out 50
 .ends TL084_UNIT
 `

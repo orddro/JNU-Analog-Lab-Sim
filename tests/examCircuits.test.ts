@@ -112,16 +112,37 @@ describe('模拟电子技术实验 · 1~10 题考核电路', () => {
     expect(sim.ch1Meas.vmax).toBeGreaterThan(3);
     expect(sim.ch1Meas.vmin).toBeLessThan(-3);
 
-    // 对反相滞回比较器：U_TP = (R12/(R12+R13))·U_O + (R13/(R12+R13))·U_ref，两个阈值应一正一负（同号仍为正且不等）。
+    // 同相滞回比较器（R13=10k, R12=100k）：U_T = (1 + R13/R12)·V_ref - (R13/R12)·U_O
     const voh = sim.ch1Meas.vmax;
     const vol = sim.ch1Meas.vmin;
-    const beta = 10000 / 110000;
-    const utp = beta * voh + (1 - beta) * vref;
-    const utm = beta * vol + (1 - beta) * vref;
-    expect(utp).toBeGreaterThan(0.2);
+    const ratio = 10000 / 100000;
+    const utp = (1 + ratio) * vref - ratio * vol;
+    const utm = (1 + ratio) * vref - ratio * voh;
+    expect(utp).toBeGreaterThan(2.0);
     expect(utm).toBeGreaterThan(0.2);
     expect(utp).toBeGreaterThan(utm);
     expectRange(sim.ch2Meas.vpp, 8, 12);
+
+    // 实测波形翻转点（防 LM324 内部节点饱和滞后导致 1kHz 下阈值漂移或失锁）
+    const mid = (voh + vol) / 2;
+    const risingInputs: number[] = [];
+    const fallingInputs: number[] = [];
+    const startIdx = Math.floor(sim.ch1Wave.length * 0.25);
+    for (let i = startIdx + 1; i < sim.ch1Wave.length; i++) {
+      const prev = sim.ch1Wave[i - 1];
+      const curr = sim.ch1Wave[i];
+      if (prev <= mid && curr > mid) risingInputs.push(sim.ch2Wave[i]);
+      else if (prev >= mid && curr < mid) fallingInputs.push(sim.ch2Wave[i]);
+    }
+    expect(risingInputs.length).toBeGreaterThanOrEqual(1);
+    expect(fallingInputs.length).toBeGreaterThanOrEqual(1);
+    const utpActual = risingInputs[risingInputs.length - 1];
+    const utmActual = fallingInputs[fallingInputs.length - 1];
+    expect(utpActual).toBeGreaterThan(2.5);
+    expect(utpActual).toBeLessThan(4.2);
+    expect(utmActual).toBeGreaterThan(0.2);
+    expect(utmActual).toBeLessThan(1.5);
+    expect(utpActual - utmActual).toBeGreaterThan(1.5);
   }, SOLVE_TIMEOUT);
 
   it('题4 方波发生电路：输出约 455Hz、幅度达到双向稳压管削顶范围', async () => {
