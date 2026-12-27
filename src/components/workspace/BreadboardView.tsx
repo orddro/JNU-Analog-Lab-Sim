@@ -404,6 +404,8 @@ function compactLabelOf(comp: BreadboardComponent): string {
 
 function pinLabelOf(comp: BreadboardComponent, i: number): string {
   if (comp.kind === 'bjt_2n3904') return ['E', 'B', 'C'][i] ?? `Pin ${i + 1}`;
+  if (comp.kind === 'electrolytic') return ['+(正极)', '-(负极)'][i] ?? `Pin ${i + 1}`;
+  if (comp.kind === 'zener_5v6' || comp.kind === 'zener_6v2') return ['阳极(A)', '阴极(K)'][i] ?? `Pin ${i + 1}`;
   return `Pin ${i + 1}`;
 }
 
@@ -519,11 +521,12 @@ function ComponentGlyph({
     const dx = points[points.length - 1].x - points[0].x;
     const dy = points[points.length - 1].y - points[0].y;
     const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+    // 局部坐标系 -X 指向 pins[0]（正极），+X 指向 pins[1]（负极）
     body = (
       <g transform={`translate(${mid.x} ${mid.y}) rotate(${ang})`}>
         <rect x={-14} y={-10} width={28} height={20} rx={4} fill="#1e3a8a" stroke="#0f172a" strokeWidth={1.3} />
-        <rect x={-11} y={-8} width={4} height={16} fill="#93c5fd" />
-        <text x={7} y={4} textAnchor="middle" fontSize={12} fontWeight={900} fill="#f8fafc">
+        <rect x={7} y={-8} width={4} height={16} fill="#93c5fd" />
+        <text x={-7} y={4} textAnchor="middle" fontSize={12} fontWeight={900} fill="#f8fafc">
           +
         </text>
       </g>
